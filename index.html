@@ -1,157 +1,670 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>labtoboard — Coming soon</title>
-  <meta name="description" content="labtoboard is building its new website. Stay tuned.">
+  <title>Lab_to_Board — Shaping Intelligence, Driving Innovation</title>
+  <meta name="description" content="Lab_to_Board è il Competence Center, Centro di Ricerca & Sviluppo e piattaforma di investimento sulle tecnologie di frontiera applicate ai settori tradizionali.">
   <meta name="theme-color" content="#f5f4ef">
   <link rel="canonical" href="https://www.labtoboard.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.labtoboard.com/">
-  <meta property="og:title" content="labtoboard — Coming soon">
-  <meta property="og:description" content="We're building our page. Stay tuned.">
+  <meta property="og:title" content="Lab_to_Board — Shaping Intelligence, Driving Innovation">
+  <meta property="og:description" content="Dal laboratorio al board: AI, automation, blockchain e digital twin applicati ai settori tradizionali.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
   <style>
     :root {
       --bg: #f5f4ef;
+      --paper: #ffffff;
       --ink: #15171b;
+      --ink-2: #1d2026;
       --muted: #5d6169;
-      --accent: #0f766e;
+      --dim: #8a8e96;
+      --line: rgba(21, 23, 27, 0.1);
       --grid: rgba(21, 23, 27, 0.055);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.09);
+      --mint: #2dd4bf;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --pad: clamp(20px, 5vw, 56px);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
       background-size: 32px 32px;
-      background-position: center center;
+      background-position: center top;
       color: var(--ink);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    header, footer {
-      padding: 28px clamp(24px, 5vw, 56px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+    section { position: relative; scroll-margin-top: 72px; }
+
+    /* ---------- nav ---------- */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
+    .nav.scrolled { background: rgba(245, 244, 239, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+    .nav .wrap { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-family: var(--mono); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; }
+    .logo span { color: var(--teal); }
+    .nav ul { list-style: none; display: flex; gap: 30px; }
+    .nav ul a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .2s; }
+    .nav ul a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 500; text-decoration: none;
+      border: 1px solid rgba(21, 23, 27, 0.16); background: rgba(255, 255, 255, 0.7);
+      transition: background .2s, border-color .2s, transform .2s;
     }
-    .logo {
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .logo span { color: var(--accent); }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 clamp(24px, 5vw, 56px) 8vh;
-      max-width: 1100px;
-    }
+    .btn:hover { border-color: rgba(21, 23, 27, 0.4); transform: translateY(-1px); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.primary:hover { background: var(--teal); border-color: var(--teal); }
+    .btn.sm { padding: 9px 16px; }
+    .btn .arr { transition: transform .2s; }
+    .btn:hover .arr { transform: translateX(3px); }
+
+    /* ---------- hero ---------- */
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      align-self: flex-start;
-      padding: 8px 14px;
-      border: 1px solid rgba(21, 23, 27, 0.14);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.7);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px; border: 1px solid rgba(21, 23, 27, 0.14); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.5);
-      animation: pulse 2s infinite;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
     @keyframes pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45); }
-      70%  { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
       100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
     }
-    h1 {
-      font-size: clamp(44px, 8vw, 96px);
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      max-width: 14ch;
+    h1 { margin-top: 28px; font-size: clamp(48px, 7.6vw, 104px); line-height: 0.98; font-weight: 700; letter-spacing: -0.045em; }
+    h1 em, h2 em { font-style: normal; color: var(--teal); }
+    .hero .lead { margin-top: 28px; max-width: 46ch; font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); }
+    .ctas { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .term {
+      border-radius: 18px; overflow: hidden;
+      background: var(--ink); color: #d7dbe0;
+      box-shadow: 0 30px 80px -30px rgba(21, 23, 27, 0.45), 0 0 0 1px rgba(21, 23, 27, 0.9);
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.75;
     }
-    h1 em {
-      font-style: normal;
-      color: var(--accent);
+    .term-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; }
+    .term-bar span { margin-left: 10px; font-size: 12px; color: #7d838c; }
+    .term-body { padding: 22px 22px 26px; }
+    .term-body { overflow-x: auto; }
+    .term-body p { white-space: pre; }
+    .term .c { color: #7d838c; }
+    .term .k { color: var(--mint); }
+    .term .ok { color: var(--mint); }
+    .term .w { color: #fff; }
+    .js .term-body p { opacity: 0; }
+    .js .term-body p.on { opacity: 1; }
+    .caret { display: inline-block; width: 8px; height: 1.1em; vertical-align: -0.2em; background: var(--mint); animation: caret 1s steps(1) infinite; }
+    @keyframes caret { 50% { opacity: 0; } }
+
+    .stats {
+      margin-top: clamp(56px, 10vh, 100px);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(21, 23, 27, 0.16);
     }
-    p.lead {
-      margin-top: 28px;
-      font-size: clamp(18px, 2vw, 22px);
-      line-height: 1.5;
-      color: var(--muted);
-      max-width: 40ch;
+    .stats div { padding: 26px 24px 30px 0; }
+    .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+    .stats b { display: block; font-family: var(--mono); font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02em; }
+    .stats b span { color: var(--teal); }
+    .stats > div > span { font-size: 13px; color: var(--muted); }
+
+    /* ---------- sections ---------- */
+    .sec { padding: clamp(72px, 9vw, 120px) 0; }
+    .label { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+    h2 { margin-top: 18px; max-width: 20ch; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; }
+    .intro { margin-top: 22px; max-width: 60ch; color: var(--muted); font-size: 17px; }
+    .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 52px; }
+
+    .card {
+      position: relative; padding: 28px; border-radius: 16px;
+      background: var(--paper); border: 1px solid var(--line);
+      transition: border-color .3s, transform .3s, box-shadow .3s;
     }
-    .arrow {
-      display: inline-block;
-      margin-top: 48px;
-      width: 120px;
-      height: 2px;
-      background: var(--ink);
-      position: relative;
+    .card:hover { border-color: rgba(15, 118, 110, 0.4); transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(21, 23, 27, 0.3); }
+    .card h3 { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; }
+    .card p { margin-top: 10px; font-size: 15px; color: var(--muted); }
+    .ico { width: 42px; height: 42px; border-radius: 11px; margin-bottom: 22px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
+    .ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    /* about */
+    .about { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+    .about .intro { font-size: 18px; }
+    .pillars { display: grid; gap: 14px; }
+    .pillars .card { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-items: start; }
+    .pillars .ico { margin: 2px 0 0; }
+    .pillars p { margin-top: 6px; }
+
+    /* problems */
+    .prob { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .prob .card .n { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--teal); }
+    .prob .card h3 { margin-top: 16px; font-size: 19px; }
+    .answer {
+      margin-top: 16px; padding: clamp(28px, 4vw, 44px); border-radius: 18px;
+      background: var(--ink); color: #fff;
+      display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
     }
-    .arrow::after {
-      content: "";
-      position: absolute;
-      right: -1px;
-      top: -5px;
-      width: 10px;
-      height: 10px;
-      border-top: 2px solid var(--ink);
-      border-right: 2px solid var(--ink);
-      transform: rotate(45deg);
+    .answer .arrow-ico { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: rgba(45, 212, 191, 0.14); color: var(--mint); }
+    .answer .arrow-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .answer p { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; color: #d7dbe0; }
+    .answer strong { color: #fff; font-weight: 600; }
+
+    /* tabs */
+    .tabs { display: inline-flex; padding: 5px; gap: 4px; border: 1px solid rgba(21, 23, 27, 0.14); border-radius: 999px; background: rgba(255, 255, 255, 0.8); }
+    .tabs button {
+      font: 600 12.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer;
+      transition: background .2s, color .2s;
     }
-    footer {
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      font-size: 14px;
-      color: var(--muted);
+    .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+    .tabs button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .lens { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lens b { font-family: var(--mono); font-weight: 600; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-right: 6px; }
+    .chip { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; background: var(--paper); }
+    .comp .card .who { display: inline-block; margin-bottom: 14px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+    .comp .card ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+    .comp .card li { position: relative; padding-left: 20px; font-size: 15px; color: var(--muted); }
+    .comp .card li::before { content: "→"; position: absolute; left: 0; color: var(--teal); font-family: var(--mono); font-size: 13px; }
+    .comp-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
+
+    /* process (dark band) */
+    .band { background: var(--ink); color: #fff; }
+    .band::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .band .wrap { position: relative; }
+    .band .label { color: var(--mint); }
+    .band h2 em { color: var(--mint); }
+    .band .intro { color: #a7adb5; }
+    .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .phase { padding: 30px 28px 32px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03); }
+    .phase.hl { background: var(--teal); border-color: var(--teal); }
+    .phase .tag { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #8a9099; }
+    .phase.hl .tag { color: #c9fff5; }
+    .phase h3 { margin-top: 10px; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+    .phase ol { list-style: none; margin-top: 26px; display: grid; gap: 18px; }
+    .phase li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; font-size: 15px; color: #b8bec6; }
+    .phase.hl li { color: #e6fbf7; }
+    .phase li i { font-style: normal; font-family: var(--mono); font-size: 12px; color: #fff; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .phase.hl li i { border-color: rgba(255, 255, 255, 0.45); }
+    .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; font-family: var(--mono); font-size: 12px; color: #8a9099; }
+    .track span { position: relative; padding-top: 14px; }
+    .track span::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, 0.12); }
+    .track span::after { content: ""; position: absolute; top: 0; left: 0; height: 2px; width: 0; background: var(--mint); animation: fill 6s ease-in-out infinite; }
+    .track span:nth-child(2)::after { animation-delay: 2s; }
+    .track span:nth-child(3)::after { animation-delay: 4s; }
+    @keyframes fill { 0% { width: 0; opacity: 1; } 30% { width: 100%; opacity: 1; } 60%, 100% { width: 100%; opacity: 0; } }
+
+    /* partners */
+    .net { display: grid; grid-template-columns: 1fr 220px 1fr; align-items: stretch; gap: 56px; }
+    .net .card h3 { font-size: 22px; }
+    .net .card .bring { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+    .net .card .bring b { display: block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .14em; color: var(--teal); margin-bottom: 4px; }
+    .profiles { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .profiles .chip { background: var(--bg); }
+    .hub {
+      align-self: center; position: relative; width: 220px; height: 220px; border-radius: 50%;
+      display: grid; place-items: center; text-align: center;
+      background: var(--ink); color: #fff;
+      box-shadow: 0 0 0 10px rgba(15, 118, 110, 0.08), 0 0 0 22px rgba(15, 118, 110, 0.05);
+    }
+    .hub strong { display: block; font-family: var(--mono); font-size: 16px; }
+    .hub strong span { color: var(--mint); }
+    .hub small { display: block; margin-top: 8px; font-family: var(--mono); font-size: 11px; color: #a7adb5; }
+    .hub::before, .hub::after {
+      content: ""; position: absolute; top: 50%; width: 56px; height: 2px;
+      background: repeating-linear-gradient(90deg, var(--teal) 0 6px, transparent 6px 12px);
+      background-size: 12px 2px; animation: flow .9s linear infinite;
+    }
+    .hub::before { right: calc(100% + 22px); width: 34px; }
+    .hub::after { left: calc(100% + 22px); width: 34px; transform: scaleX(-1); }
+    @keyframes flow { to { background-position: 12px 0; } }
+    @keyframes flowv { to { background-position: 0 12px; } }
+    .out { display: flex; flex-direction: column; align-items: center; }
+    .out .wire { width: 2px; height: 56px; background: repeating-linear-gradient(180deg, var(--teal) 0 6px, transparent 6px 12px); background-size: 2px 12px; animation: flowv .9s linear infinite; }
+    .out .newco { padding: 18px 28px; border-radius: 14px; text-align: center; background: var(--teal); color: #fff; }
+    .out .newco strong { display: block; font-size: 17px; }
+    .out .newco span { font-size: 14px; color: #d4f5ef; }
+    .partner-cta { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; color: var(--muted); text-align: center; }
+
+    /* pipeline */
+    .pipe .card { display: flex; flex-direction: column; min-height: 230px; }
+    .pipe .card h3 { margin-top: 22px; }
+    .st { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); color: var(--muted); background: var(--bg); }
+    .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+    .st.dev { color: var(--teal); border-color: rgba(15, 118, 110, 0.35); background: var(--teal-soft); }
+    .st.dev::before { background: var(--teal); animation: pulse 2s infinite; }
+    .st.def { color: var(--ink); border-color: rgba(21, 23, 27, 0.3); }
+    .st.def::before { background: var(--ink); }
+
+    /* team */
+    .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .member { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; padding: 18px; }
+    .member img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; filter: grayscale(1); transition: filter .4s; }
+    .member:hover img { filter: none; }
+    .member h3 { font-size: 16px; }
+    .member p { margin-top: 4px; font-size: 13.5px; line-height: 1.45; }
+
+    /* contact */
+    .contact {
+      position: relative; overflow: hidden; border-radius: 24px; padding: clamp(36px, 6vw, 72px);
+      background: var(--ink); color: #fff;
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end;
+    }
+    .contact::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      -webkit-mask-image: linear-gradient(120deg, #000, transparent 70%); mask-image: linear-gradient(120deg, #000, transparent 70%);
+    }
+    .contact > * { position: relative; }
+    .contact .label { color: var(--mint); }
+    .contact h2 { max-width: 14ch; }
+    .contact h2 em { color: var(--mint); }
+    .contact .intro { color: #a7adb5; margin-top: 18px; }
+    .contact .ctas { margin-top: 32px; }
+    .contact .btn.primary { background: var(--mint); border-color: var(--mint); color: var(--ink); }
+    .contact .btn.primary:hover { background: #fff; border-color: #fff; }
+    .info { display: grid; gap: 22px; font-size: 15px; color: #e6e8eb; }
+    .info b { display: block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #8a9099; margin-bottom: 4px; }
+    .info a { text-decoration: none; }
+    .info a:hover { text-decoration: underline; }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: grid; gap: 18px; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer .legal { max-width: 90ch; font-size: 12px; line-height: 1.6; color: var(--dim); }
+
+    /* reveal */
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .js .rv.in { opacity: 1; transform: none; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .term { max-width: 620px; }
+      .grid3, .team { grid-template-columns: repeat(2, 1fr); }
+      .net { grid-template-columns: 1fr; gap: 0; justify-items: center; }
+      .net .card { width: 100%; }
+      .hub { margin: 78px 0; }
+      .hub::before, .hub::after { top: auto; left: 50%; right: auto; width: 2px; height: 34px; background: repeating-linear-gradient(180deg, var(--teal) 0 6px, transparent 6px 12px); background-size: 2px 12px; animation-name: flowv; }
+      .hub::before { bottom: calc(100% + 22px); transform: none; }
+      .hub::after { top: calc(100% + 22px); transform: scaleY(-1); }
+    }
+    @media (max-width: 860px) {
+      .nav ul { display: none; }
+      .about, .contact { grid-template-columns: 1fr; }
+      .phases, .prob, .grid2, .track { grid-template-columns: 1fr; }
+      .track { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 600px) {
+      .grid3, .team { grid-template-columns: 1fr; }
+      .answer { grid-template-columns: 1fr; }
+      .tabs button { padding: 9px 13px; font-size: 12px; }
+      .term { font-size: 11px; }
+      .term-body { padding: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .dot { animation: none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .rv, .js .term-body p { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="logo" href="/" aria-label="labtoboard home">lab<span>to</span>board</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Lab_to_Board, torna all'inizio">Lab<span>_</span>to<span>_</span>Board</a>
+      <nav aria-label="Sezioni">
+        <ul>
+          <li><a href="#chi-siamo">Chi siamo</a></li>
+          <li><a href="#tecnologie">Tecnologie</a></li>
+          <li><a href="#modello">Modello</a></li>
+          <li><a href="#progetti">Progetti</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+      <a class="btn sm" href="#contatti">Contatti</a>
+    </div>
   </header>
 
-  <main>
-    <div class="badge"><span class="dot" aria-hidden="true"></span>Coming soon</div>
-    <h1>We're building our page. <em>Stay tuned.</em></h1>
-    <p class="lead">Something new is on its way. Our website is under construction and will be live very soon.</p>
-    <span class="arrow" aria-hidden="true"></span>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Shaping Intelligence, Driving Innovation</span>
+            <h1 id="hero-title">Dal laboratorio <em>al board.</em></h1>
+            <p class="lead">Competence Center, Centro di Ricerca &amp; Sviluppo e piattaforma di investimento sulle tecnologie di frontiera applicate ai settori tradizionali.</p>
+            <div class="ctas">
+              <a class="btn primary" href="#modello">Scopri il modello <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn" href="#partner">Diventa partner</a>
+            </div>
+          </div>
+          <div class="term" role="img" aria-label="Il percorso di Lab_to_Board: ricerca, selezione, NewCo, sviluppo">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/lab_to_board</span></div>
+            <div class="term-body" id="term" aria-hidden="true">
+              <p><span class="k">$</span> <span class="w">lab_to_board --run</span></p>
+              <p class="c"># dalla ricerca all’impresa</p>
+              <p><span class="k">›</span> ricerca     <span class="w">AI · Automation · Blockchain</span></p>
+              <p><span class="k">›</span> analisi     <span class="w">industry tradizionali</span></p>
+              <p><span class="k">›</span> selezione   <span class="w">progetti a maggior potenziale</span></p>
+              <p><span class="k">›</span> newco       <span class="w">partner finanziari e industriali</span></p>
+              <p><span class="k">›</span> sviluppo    <span class="w">supporto continuativo → exit</span></p>
+              <p><span class="ok">✓ dal laboratorio al board</span> <span class="caret"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div><b>0<span>6</span></b><span>Tecnologie di frontiera</span></div>
+          <div><b>0<span>4</span></b><span>Aree di competenza</span></div>
+          <div><b>0<span>9</span></b><span>Knowledge Partner</span></div>
+          <div><b>0<span>6</span></b><span>Progetti in pipeline</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 IN SINTESI -->
+    <section class="sec" id="chi-siamo" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="rv">
+          <p class="label">01 — In sintesi</p>
+          <h2 id="about-title">Dove la ricerca diventa <em>impresa.</em></h2>
+          <p class="intro">Lab_to_Board è il punto d’incontro tra gli scienziati che sviluppano le tecnologie di frontiera e gli strategist che innovano i modelli di business nei settori tradizionali.</p>
+          <p class="intro">Riunisce professori universitari, scienziati esperti di Intelligenza Artificiale, Automation, Blockchain e Web3, strategist dell’innovazione ed esperti dei singoli business tradizionali.</p>
+        </div>
+        <div class="pillars">
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+            <div><h3>Think Tank</h3><p>Analizza l’evoluzione delle tecnologie e il loro impatto sui modelli di business dei settori tradizionali.</p></div>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.2 19.5A1 1 0 0 0 5.1 21h13.8a1 1 0 0 0 .9-1.5L14 9V3"/><path d="M7 15h10"/></svg></div>
+            <div><h3>Ricerca &amp; Sviluppo</h3><p>Sviluppa applicazioni e proprietà intellettuale: alcune innovazioni sono già in via di brevettazione.</p></div>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+            <div><h3>Piattaforma di investimento</h3><p>Individua le aree in cui le nuove tecnologie creano più valore, struttura le nuove start-up e ne segue lo sviluppo insieme agli Investment Partner.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 OPPORTUNITÀ -->
+    <section class="sec" id="perche" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">02 — L’opportunità</p>
+            <h2 id="why-title">Il valore delle nuove tecnologie si esprime nei <em>settori tradizionali.</em></h2>
+          </div>
+        </div>
+        <div class="prob">
+          <article class="card rv"><span class="n">/01</span><h3>Tecnologie complesse e in rapida evoluzione</h3><p>Per un investitore è difficile valutarne maturità, rischi e reali possibilità di applicazione.</p></article>
+          <article class="card rv"><span class="n">/02</span><h3>Settori tradizionali lenti ad adottarle</h3><p>Le imprese tradizionali faticano a tradurre AI, blockchain e automazione in nuovi modelli di business.</p></article>
+          <article class="card rv"><span class="n">/03</span><h3>Competenze scientifiche lontane dal mercato</h3><p>La ricerca accademica si trasforma raramente in iniziative imprenditoriali finanziate.</p></article>
+        </div>
+        <div class="answer rv">
+          <div class="arrow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+          <p><strong>La risposta di Lab_to_Board:</strong> innovazione tecnologica, nuovi modelli di business e competenze nei settori tradizionali in un unico modello integrato, che segue ogni iniziativa dall’idea di ricerca all’implementazione.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 TECNOLOGIE / COMPETENZE -->
+    <section class="sec" id="tecnologie" aria-labelledby="tech-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">03 — Tecnologie &amp; competenze</p>
+            <h2 id="tech-title">Le tecnologie su cui lavoriamo. <em>E chi le fa funzionare.</em></h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Tecnologie e competenze">
+            <button role="tab" id="tab-tech" aria-selected="true" aria-controls="panel-tech">Tecnologie</button>
+            <button role="tab" id="tab-comp" aria-selected="false" aria-controls="panel-comp" tabindex="-1">Competenze</button>
+          </div>
+        </div>
+
+        <div id="panel-tech" role="tabpanel" aria-labelledby="tab-tech">
+          <div class="grid3">
+            <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></div><h3>Intelligenza Artificiale</h3><p>AI generativa e Machine Learning applicati a processi, prodotti e decisioni.</p></article>
+            <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div><h3>Automation</h3><p>Automazione intelligente di processi produttivi e operativi.</p></article>
+            <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><h3>Blockchain &amp; Web3</h3><p>Piattaforme decentralizzate, tokenizzazione e NFT.</p></article>
+            <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-4 0"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></svg></div><h3>Realtà Aumentata e Virtuale</h3><p>Esperienze immersive per formazione, vendita e intrattenimento.</p></article>
+            <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Big Data &amp; Analytics</h3><p>Raccolta, elaborazione e valorizzazione dei dati aziendali.</p></article>
+            <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><h3>Digital Twin Cognitivi</h3><p>Replicatori digitali di dispositivi biologici e inorganici.</p></article>
+          </div>
+          <div class="lens rv"><b>Lenti trasversali</b><span class="chip">Sostenibilità / ESG</span><span class="chip">Innovazione dei modelli di business</span></div>
+        </div>
+
+        <div id="panel-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+          <div class="grid2 comp">
+            <article class="card"><span class="who">Deep Tech Scientists</span><h3>Tecnologia e innovazione</h3><ul><li>Artificial Intelligence</li><li>Automation &amp; AI</li><li>Piattaforme blockchain e Web3</li></ul></article>
+            <article class="card"><span class="who">Business Strategists</span><h3>Revisione dei modelli di business</h3><ul><li>Analisi dei modelli di business per industry</li><li>Verifica del potenziale delle nuove tecnologie</li><li>Strutturazione dei nuovi modelli di business</li></ul></article>
+            <article class="card"><span class="who">Industry Experts</span><h3>Competenze di industry</h3><ul><li>Conoscenza specialistica dei singoli settori</li><li>Esperti di settore integrati a seconda del progetto</li></ul></article>
+            <article class="card"><span class="who">Domain Experts</span><h3>Expertise specialistiche</h3><ul><li>Marketing innovativo</li><li>ESG</li></ul></article>
+          </div>
+          <p class="comp-note">Quattro aree presidiate da scienziati, professori ed esperti di fama internazionale, che interagiscono in un ciclo integrato.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 MODELLO -->
+    <section class="sec band" id="modello" aria-labelledby="model-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">04 — Modello operativo</p>
+            <h2 id="model-title">Dalla ricerca <em>all’investimento.</em></h2>
+            <p class="intro">Ogni iniziativa segue un percorso in tre fasi, gestito interamente da Lab_to_Board.</p>
+          </div>
+        </div>
+        <div class="track rv" aria-hidden="true"><span>01 / ricerca</span><span>02 / selezione</span><span>03 / sviluppo</span></div>
+        <div class="phases">
+          <article class="phase rv">
+            <span class="tag">FASE 1</span>
+            <h3>Ricerca</h3>
+            <ol>
+              <li><i>1</i>Sviluppo delle tecnologie (AI, blockchain) per applicazioni di business</li>
+              <li><i>2</i>Analisi delle industry tradizionali</li>
+              <li><i>3</i>Disegno di nuovi modelli di business basati sulle nuove tecnologie</li>
+            </ol>
+          </article>
+          <article class="phase rv">
+            <span class="tag">FASE 2</span>
+            <h3>Selezione</h3>
+            <ol>
+              <li><i>4</i>Selezione dei progetti a maggior potenziale</li>
+              <li><i>5</i>Verifica del business plan e del piano finanziario</li>
+              <li><i>6</i>Selezione dei partner e degli investitori finanziari e industriali</li>
+            </ol>
+          </article>
+          <article class="phase hl rv">
+            <span class="tag">FASE 3</span>
+            <h3>Investimento e Sviluppo</h3>
+            <ol>
+              <li><i>7</i>Costituzione della NewCo, con partner finanziari e industriali</li>
+              <li><i>8</i>Supporto continuativo nel percorso di sviluppo</li>
+              <li><i>9</i>Analisi e strutturazione del processo di exit</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PARTNER -->
+    <section class="sec" id="partner" aria-labelledby="partner-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">05 — I partner</p>
+            <h2 id="partner-title">Due comunità, <em>un unico modello.</em></h2>
+          </div>
+        </div>
+        <div class="net">
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+            <h3>Knowledge Partners</h3>
+            <p>Professori universitari, scienziati ed esperti di fama internazionale e strategist dell’innovazione nei settori tradizionali.</p>
+            <div class="profiles"><span class="chip">Deep Tech Scientists</span><span class="chip">Business Strategists</span><span class="chip">Industry Experts</span><span class="chip">Domain Experts</span></div>
+            <p class="bring"><b>APPORTANO</b>Competenze, ricerca, innovazione, strategia e visione</p>
+          </article>
+          <div class="hub rv"><div><strong>Lab<span>_</span>to<span>_</span>Board</strong><small>Think Tank · R&amp;D<br>Investimento</small></div></div>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+            <h3>Investment Partners</h3>
+            <p>Investitori attenti all’innovazione che vogliono comprendere le nuove tecnologie e accedere a opportunità selezionate.</p>
+            <p class="bring"><b>APPORTANO</b>Capitale, esperienza imprenditoriale, network</p>
+          </article>
+        </div>
+        <div class="out rv">
+          <div class="wire" aria-hidden="true"></div>
+          <div class="newco"><strong>Iniziative e NewCo</strong><span>ad alto potenziale di crescita</span></div>
+        </div>
+        <div class="partner-cta rv">
+          <span>Sei un ricercatore, un esperto o un investitore?</span>
+          <a class="btn" href="#contatti">Parliamone <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 PIPELINE -->
+    <section class="sec" id="progetti" aria-labelledby="pipe-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">06 — Pipeline</p>
+            <h2 id="pipe-title">I primi progetti.</h2>
+          </div>
+        </div>
+        <div class="grid3 pipe">
+          <article class="card rv"><span class="st dev">In sviluppo</span><h3>AI applicata all’industria del vetro</h3><p>Applicazione dell’intelligenza artificiale a un settore manifatturiero tradizionale.</p></article>
+          <article class="card rv"><span class="st dev">In sviluppo</span><h3>BESS Service su piattaforma AI</h3><p>Assistenza, riparazione e diagnostica predittiva di batterie, inverter e colonnine, con gestione clienti e logistica basate sull’AI.</p></article>
+          <article class="card rv"><span class="st def">In definizione</span><h3>Digital Twin per la previsione del rumore</h3><p>Un Digital Twin Cognitivo per mappare e prevedere livelli e forme di rumore negli aggregati urbani.</p></article>
+          <article class="card rv"><span class="st">In preparazione</span><h3>Proprietà intellettuale</h3><p>Domande di brevetto in fase di strutturazione su innovazioni di Automation &amp; AI.</p></article>
+          <article class="card rv"><span class="st">In analisi</span><h3>Carbon Credit</h3><p>AI e token per generazione, verifica, tracciabilità e scambio dei crediti di carbonio.</p></article>
+          <article class="card rv"><span class="st">In analisi</span><h3>Real Estate</h3><p>AI e token applicati agli investimenti immobiliari: gestione dei portafogli e transazioni.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 TEAM -->
+    <section class="sec" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">07 — Team</p>
+            <h2 id="team-title">Knowledge Partners.</h2>
+            <p class="intro">Scienziati, professori ed esperti di fama internazionale in tecnologia, impresa e sostenibilità.</p>
+          </div>
+        </div>
+        <div class="team">
+          <article class="card member rv"><img src="assets/team/valentini.jpg" alt="Prof. Riccardo Valentini" width="76" height="76" loading="lazy"><div><h3>Prof. Riccardo Valentini</h3><p>Premio Nobel, membro dell’IPCC delle Nazioni Unite. Ricerca su AI, IoT e Big Data.</p></div></article>
+          <article class="card member rv"><img src="assets/team/perrini.jpg" alt="Prof. Francesco Perrini" width="76" height="76" loading="lazy"><div><h3>Prof. Francesco Perrini</h3><p>Direttore del Dipartimento di Economia &amp; Management, Università Bocconi.</p></div></article>
+          <article class="card member rv"><img src="assets/team/perrino.jpg" alt="Prof. Rafael Giorgio Perrino" width="76" height="76" loading="lazy"><div><h3>Prof. Rafael Giorgio Perrino</h3><p>Docente all’Università Bocconi. Finanza, strategia d’impresa, Business Development e M&amp;A.</p></div></article>
+          <article class="card member rv"><img src="assets/team/leone.jpg" alt="Ing. Stefano Leone" width="76" height="76" loading="lazy"><div><h3>Ing. Stefano Leone</h3><p>Già CTO del Deloitte Blockchain Lab. Blockchain, Web3 e Intelligenza Artificiale.</p></div></article>
+          <article class="card member rv"><img src="assets/team/melpignano.jpg" alt="Dario Melpignano" width="76" height="76" loading="lazy"><div><h3>Dario Melpignano</h3><p>CEO di Adara, cofondatore di Neosperience. Trent’anni di innovazione digitale e AI.</p></div></article>
+          <article class="card member rv"><img src="assets/team/strada.jpg" alt="Massimo Strada" width="76" height="76" loading="lazy"><div><h3>Massimo Strada</h3><p>Esperto di applicazioni di AI e di progetti tecnologici complessi. Politecnico di Milano.</p></div></article>
+          <article class="card member rv"><img src="assets/team/laudisa.jpg" alt="Dante Laudisa" width="76" height="76" loading="lazy"><div><h3>Dante Laudisa</h3><p>Presidente e co-fondatore di Paradigmix, Vicepresidente di Assintel. 35 anni nell’IT.</p></div></article>
+          <article class="card member rv"><img src="assets/team/desilvio.jpg" alt="Prof. Manlio De Silvio" width="76" height="76" loading="lazy"><div><h3>Prof. Manlio De Silvio</h3><p>Docente di Sustainability, SDA Bocconi. Coordinatore del Sustainability Lab.</p></div></article>
+          <article class="card member rv"><img src="assets/team/maggiani.jpg" alt="Prof. Andrea Maggiani" width="76" height="76" loading="lazy"><div><h3>Prof. Andrea Maggiani</h3><p>Docente di Sustainability, SDA Bocconi. Fondatore di Carbonsink.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="sec" id="contatti" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact rv">
+          <div>
+            <p class="label">08 — Contatti</p>
+            <h2 id="contact-title">Portiamo la ricerca <em>nel mondo reale.</em></h2>
+            <p class="intro">Ricercatori, esperti di settore e investitori: se il nostro modello ti interessa, scrivici.</p>
+            <div class="ctas"><a class="btn primary" href="mailto:segreteria@dealset.it">Scrivici <span class="arr" aria-hidden="true">→</span></a></div>
+          </div>
+          <div class="info">
+            <div><b>Sede operativa</b>Via Cappuccini 6, 20122 Milano</div>
+            <div><b>Sede legale</b>Via V. Monti 15, 20123 Milano</div>
+            <div><b>Recapiti</b><a href="tel:+390245077334">+39 02 450 77 334</a><br><a href="mailto:segreteria@dealset.it">segreteria@dealset.it</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span>&copy; <span id="year">2026</span> labtoboard</span>
-    <span>www.labtoboard.com</span>
+    <div class="wrap">
+      <div class="row">
+        <span>&copy; <span id="year">2026</span> Lab_to_Board · Shaping Intelligence, Driving Innovation</span>
+        <span>Milano</span>
+      </div>
+      <p class="legal">Le informazioni presenti in questo sito hanno carattere esclusivamente informativo e non costituiscono offerta al pubblico, sollecitazione all’investimento o consulenza finanziaria.</p>
+    </div>
   </footer>
 
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // nav background on scroll
+    const nav = document.getElementById("nav");
+    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+    // reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+    // tabs
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const select = (t) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        select(n); n.focus();
+      });
+    });
+
+    // terminal: reveal lines one by one
+    (() => {
+      const lines = [...document.querySelectorAll("#term p")];
+      if (reduce) { lines.forEach((l) => l.classList.add("on")); return; }
+      lines.forEach((l, i) => setTimeout(() => l.classList.add("on"), 450 + i * 420));
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>labtoboard — Coming soon</title>
+  <meta name="description" content="labtoboard is building its new website. Stay tuned.">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://www.labtoboard.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.labtoboard.com/">
+  <meta property="og:title" content="labtoboard — Coming soon">
+  <meta property="og:description" content="We're building our page. Stay tuned.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --ink: #15171b;
+      --muted: #5d6169;
+      --accent: #0f766e;
+      --grid: rgba(21, 23, 27, 0.055);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: center center;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header, footer {
+      padding: 28px clamp(24px, 5vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 clamp(24px, 5vw, 56px) 8vh;
+      max-width: 1100px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 8px 14px;
+      border: 1px solid rgba(21, 23, 27, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.5);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45); }
+      70%  { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+    }
+    h1 {
+      font-size: clamp(44px, 8vw, 96px);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      max-width: 14ch;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    p.lead {
+      margin-top: 28px;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 40ch;
+    }
+    .arrow {
+      display: inline-block;
+      margin-top: 48px;
+      width: 120px;
+      height: 2px;
+      background: var(--ink);
+      position: relative;
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -5px;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
+      transform: rotate(45deg);
+    }
+    footer {
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/" aria-label="labtoboard home">lab<span>to</span>board</a>
+  </header>
+
+  <main>
+    <div class="badge"><span class="dot" aria-hidden="true"></span>Coming soon</div>
+    <h1>We're building our page. <em>Stay tuned.</em></h1>
+    <p class="lead">Something new is on its way. Our website is under construction and will be live very soon.</p>
+    <span class="arrow" aria-hidden="true"></span>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year">2026</span> labtoboard</span>
+    <span>www.labtoboard.com</span>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
